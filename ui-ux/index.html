@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UXStudio - UI/UX Tasarım Ajansı</title>
+    <link rel="stylesheet" href="styles.css"> <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home')">
+                <div class="logo-icon">U</div>
+                <span class="logo-text">UXStudio</span>
+            </a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#" class="nav-link active" onclick="showPage('home')" data-page="home">Ana Sayfa</a>
+                <a href="#" class="nav-link" onclick="showPage('services')" data-page="services">Hizmetler</a>
+                <a href="#" class="nav-link" onclick="showPage('portfolio')" data-page="portfolio">Portföy</a>
+                <a href="#" class="nav-link" onclick="showPage('about')" data-page="about">Hakkımızda</a>
+                <a href="#" class="nav-link" onclick="showPage('contact')" data-page="contact">İletişim</a>
+            </div>
+            
+            <button class="btn-primary desktop-only" onclick="showPage('contact')">Proje Başlat</button>
+            
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#" onclick="showPage('home'); closeMobileMenu();">Ana Sayfa</a>
+        <a href="#" onclick="showPage('services'); closeMobileMenu();">Hizmetler</a>
+        <a href="#" onclick="showPage('portfolio'); closeMobileMenu();">Portföy</a>
+        <a href="#" onclick="showPage('about'); closeMobileMenu();">Hakkımızda</a>
+        <a href="#" onclick="showPage('contact'); closeMobileMenu();">İletişim</a>
+        <button class="btn-primary" onclick="showPage('contact'); closeMobileMenu();">Proje Başlat</button>
+    </div>
+
+    <!-- Pages Container -->
+    <div id="pagesContainer">
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container" data-aos="fade-up">
+                    <div class="hero-content">
+                        <div class="badge">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            <span>Modern UI/UX Tasarım Ajansı</span>
+                        </div>
+                        <h1 class="hero-title">
+                            Kullanıcı Deneyimi ile
+                            <span class="text-orange">Fark Yaratın</span>
+                        </h1>
+                        <p class="hero-description">
+                            Kullanıcı odaklı tasarım yaklaşımımızla, dijital ürünlerinizi bir sonraki seviyeye taşıyoruz. Modern, minimal ve etkili çözümler sunuyoruz.
+                        </p>
+                        <div class="hero-buttons">
+                            <button class="btn-primary btn-lg" onclick="showPage('contact')">Proje Başlat →</button>
+                            <button class="btn-outline btn-lg" onclick="showPage('portfolio')">Portföyü İncele</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">150+</div>
+                            <div class="stat-label">Tamamlanan Proje</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">80+</div>
+                            <div class="stat-label">Mutlu Müşteri</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Tasarım Ödülü</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">8+</div>
+                            <div class="stat-label">Yıllık Deneyim</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Preview -->
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Hizmetlerimiz</h2>
+                        <p class="section-description">
+                            Kapsamlı UI/UX tasarım hizmetlerimizle, dijital ürününüzü kullanıcılarınız için mükemmel hale getiriyoruz.
+                        </p>
+                    </div>
+                    
+                    <div class="services-grid" id="homeServices" data-aos="fade-down"></div>
+                    <div class="section-cta">
+                        <button class="btn-outline btn-lg" onclick="showPage('services')">Tüm Hizmetleri Gör →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Preview -->
+            <section class="section bg-gray">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Son Projelerimiz</h2>
+                        <p class="section-description">
+                            Farklı sektörlerden müşterilerimiz için gerçekleştirdiğimiz başarılı projelere göz atın.
+                        </p>
+                    </div>
+                    <div class="portfolio-grid" id="homePortfolio" data-aos="fade-down"></div>
+                    <div class="section-cta">
+                        <button class="btn-outline btn-lg" onclick="showPage('portfolio')">Tüm Projeleri Gör →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section" data-aos="fade-up">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+                        <p class="section-description">
+                            Birlikte çalıştığımız müşterilerimizin görüşleri.
+                        </p>
+                    </div>
+                    <div class="testimonials-grid" id="testimonials"></div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <h2 class="section-title">Projenizi Konuşalım</h2>
+                    <p class="cta-description">
+                        Hayalinizdeki dijital ürünü birlikte hayata geçirelim. Size özel çözümler üretmek için buradayız.
+                    </p>
+                    <button class="btn-primary btn-lg" onclick="showPage('contact')">Hemen İletişime Geç →</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICES PAGE -->
+        <div id="services" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 class="page-title">Hizmetlerimiz</h1>
+                    <p class="page-description">
+                        Kullanıcı deneyimi odaklı tasarım hizmetlerimizle, dijital ürünlerinizi bir sonraki seviyeye taşıyoruz.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="services-detail-grid" id="servicesDetail" ></div>
+                </div>
+            </section>
+
+            <section class="section bg-gray">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Çalışma Sürecimiz</h2>
+                        <p class="section-description">Dört adımda, kullanıcı odaklı ve etkili tasarımlar üretiyoruz.</p>
+                    </div>
+                    <div class="process-grid">
+                        <div class="process-item">
+                            <div class="process-number">01</div>
+                            <h3>Keşif & Araştırma</h3>
+                            <p>Projenizi ve kullanıcılarınızı derinlemesine analiz ediyoruz.</p>
+                        </div>
+                        <div class="process-item">
+                            <div class="process-number">02</div>
+                            <h3>Strateji & Planlama</h3>
+                            <p>Hedeflerinize ulaşmak için detaylı bir yol haritası çıkarıyoruz.</p>
+                        </div>
+                        <div class="process-item">
+                            <div class="process-number">03</div>
+                            <h3>Tasarım & Prototip</h3>
+                            <p>Kullanıcı dostu, şık ve modern tasarımlar oluşturuyoruz.</p>
+                        </div>
+                        <div class="process-item">
+                            <div class="process-number">04</div>
+                            <h3>Test & Teslimat</h3>
+                            <p>Tasarımları test edip, optimize ederek teslim ediyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="container">
+                    <h2 class="section-title">Projenizi Başlatmaya Hazır mısınız?</h2>
+                    <p class="cta-description">Size özel çözümler üretmek ve dijital deneyiminizi geliştirmek için buradayız.</p>
+                    <button class="btn-primary btn-lg" onclick="showPage('contact')">İletişime Geç →</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- PORTFOLIO PAGE -->
+        <div id="portfolio" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 class="page-title">Portföyümüz</h1>
+                    <p class="page-description">
+                        Farklı sektörlerden müşterilerimiz için gerçekleştirdiğimiz başarılı projeler.
+                    </p>
+                </div>
+            </section>
+
+            <section class="filter-section">
+                <div class="container">
+                    <div class="filter-buttons" id="portfolioFilters">
+                        <button class="filter-btn active" onclick="filterPortfolio('All')">All</button>
+                        <button class="filter-btn" onclick="filterPortfolio('Web Tasarımı')">Web Tasarımı</button>
+                        <button class="filter-btn" onclick="filterPortfolio('Mobil Uygulama')">Mobil Uygulama</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="portfolio-grid" id="portfolioGrid" data-aos="fade-up"></div>
+                </div>
+            </section>
+
+            <section class="stats-section bg-orange-light">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">150+</div>
+                            <div class="stat-label">Tamamlanan Proje</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">80+</div>
+                            <div class="stat-label">Mutlu Müşteri</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">15+</div>
+                            <div class="stat-label">Tasarım Ödülü</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">Müşteri Memnuniyeti</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 class="page-title">Hakkımızda</h1>
+                    <p class="page-description">
+                        Kullanıcı deneyimi odaklı tasarım yaklaşımımızla, dijital dünyada fark yaratan bir ekibiz.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container-small">
+                    <h2 class="section-title">Hikayemiz</h2>
+                    <div class="story-content">
+                        <p>2016 yılında, dijital ürünlerde kullanıcı deneyimini öne çıkarmak için yola çıktık. O günden bu yana, 80'den fazla müşteri ile çalışarak 150'den fazla başarılı proje gerçekleştirdik.</p>
+                        <p>UXStudio olarak, sadece görsel olarak çekici değil, aynı zamanda kullanıcı dostu ve işlevsel tasarımlar oluşturmaya inanıyoruz. Her projede, kullanıcıların ihtiyaçlarını öncelikli tutarak, veri odaklı kararlar alıyoruz.</p>
+                        <p>Misyonumuz, dijital dünyada kullanıcılar ve markalar arasındaki bağı güçlendirmek ve unutulmaz deneyimler yaratmaktır.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section bg-gray">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Değerlerimiz</h2>
+                        <p class="section-description">Çalışma anlayışımızı şekillendiren temel değerlerimiz.</p>
+                    </div>
+                    <div class="values-grid" data-aos="fade-up">
+                        <div class="value-card">
+                            <div class="value-icon">👥</div>
+                            <h3>Kullanıcı Odaklılık</h3>
+                            <p>Her tasarım kararında kullanıcıyı merkeze alıyoruz.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🎯</div>
+                            <h3>Hedef Odaklılık</h3>
+                            <p>İş hedeflerinize ulaşmanız için çözümler üretiyoruz.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">❤️</div>
+                            <h3>Tutku</h3>
+                            <p>Tasarıma duyduğumuz tutku, her projemize yansır.</p>
+                        </div>
+                        <div class="value-card">
+                            <div class="value-icon">🏆</div>
+                            <h3>Mükemmellik</h3>
+                            <p>Her detayda mükemmelliği hedefleyen bir yaklaşım.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Ekibimiz</h2>
+                        <p class="section-description">Tutkulu ve deneyimli tasarımcılardan oluşan ekibimizle tanışın.</p>
+                    </div>
+                    <div class="team-grid" id="teamGrid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact" class="page">
+            <section class="page-hero">
+                <div class="container">
+                    <h1 class="page-title">İletişime Geçin</h1>
+                    <p class="page-description">
+                        Projenizi konuşmak veya sorularınızı sormak için bize ulaşın. Size yardımcı olmaktan mutluluk duyarız.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h2>İletişim Bilgileri</h2>
+                            <p>Bize ulaşmak için aşağıdaki iletişim bilgilerini kullanabilir veya formu doldurabilirsiniz.</p>
+                            
+                            <div class="contact-cards">
+                                <div class="contact-card">
+                                    <div class="contact-icon">📧</div>
+                                    <h3>E-posta</h3>
+                                    <p>info@uxstudio.com</p>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">📞</div>
+                                    <h3>Telefon</h3>
+                                    <p>+90 212 555 0000</p>
+                                </div>
+                                <div class="contact-card">
+                                    <div class="contact-icon">📍</div>
+                                    <h3>Adres</h3>
+                                    <p>İstanbul, Türkiye</p>
+                                </div>
+                            </div>
+
+                            <div class="working-hours">
+                                <h3>Çalışma Saatleri</h3>
+                                <p>Pazartesi - Cuma: 09:00 - 18:00<br>Cumartesi - Pazar: Kapalı</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-container">
+                            <h2>Bize Mesaj Gönderin</h2>
+                            <form id="contactForm" class="contact-form">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Ad Soyad *</label>
+                                        <input type="text" name="name" required placeholder="Adınız ve soyadınız">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>E-posta *</label>
+                                        <input type="email" name="email" required placeholder="ornek@email.com">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Telefon</label>
+                                        <input type="tel" name="phone" placeholder="+90 5xx xxx xx xx">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Konu *</label>
+                                        <input type="text" name="subject" required placeholder="Mesaj konusu">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Mesaj *</label>
+                                    <textarea name="message" required rows="6" placeholder="Mesajınızı buraya yazın..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary btn-lg btn-full">Mesaj Gönder</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <div class="logo-icon">U</div>
+                        <span class="logo-text">UXStudio</span>
+                    </div>
+                    <p>Kullanıcı deneyimi odaklı, modern ve etkili tasarım çözümleri sunuyoruz.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">📷</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Hızlı Bağlantılar</h3>
+                    <ul>
+                        <li><a href="#" onclick="showPage('home')">Ana Sayfa</a></li>
+                        <li><a href="#" onclick="showPage('services')">Hizmetler</a></li>
+                        <li><a href="#" onclick="showPage('portfolio')">Portföy</a></li>
+                        <li><a href="#" onclick="showPage('about')">Hakkımızda</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Hizmetlerimiz</h3>
+                    <ul>
+                        <li>UX Araştırması</li>
+                        <li>UI Tasarımı</li>
+                        <li>Mobil Uygulama</li>
+                        <li>Web Tasarımı</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>İletişim</h3>
+                    <ul class="contact-list">
+                        <li>📧 info@uxstudio.com</li>
+                        <li>📞 +90 212 555 0000</li>
+                        <li>📍 İstanbul, Türkiye</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 UXStudio. Tüm hakları saklıdır.</p>
+                <div class="footer-links">
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Şartları</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+  AOS.init();
+</script>
+</body>
+</html>
